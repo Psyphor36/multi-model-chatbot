@@ -2,27 +2,51 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Multimodel chatbot</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimodal Chatbot</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
 </head>
-<body>
-    <div id="chat-container">
-        <div id="chat-header">
-            <span>Multimodel chatbot</span>
-            <!-- Dynamic Model Dropdown (Code se populate hoga) -->
-            <select id="model-select" disabled>
-                <option value="">Loading models list...</option>
-            </select>
-            <button id="dark-mode-btn" title="Toggle Theme">🌙</button>
+<body class="bg-gray-100 dark:bg-zinc-900 text-gray-800 dark:text-gray-100 h-[100vh] flex justify-center items-center p-2 sm:p-4 transition-colors duration-300">
+
+    <!-- Chat Container -->
+    <div id="chat-container" class="w-full max-w-4xl h-[98vh] sm:h-[90vh] bg-white dark:bg-zinc-800 flex flex-col rounded-xl shadow-2xl border border-gray-200 dark:border-zinc-700 overflow-hidden">
+        
+        <!-- Header -->
+        <div id="chat-header" class="flex flex-wrap justify-between items-center bg-white dark:bg-zinc-800 px-4 py-3 border-b border-gray-200 dark:border-zinc-700 gap-2 shrink-0">
+            <span class="font-bold text-base sm:text-lg">Multimodal Chatbot</span>
+            
+            <div class="flex items-center gap-2">
+                <!-- Dynamic Model Dropdown -->
+                <select id="model-select" class="max-w-[180px] sm:max-w-[220px] px-2 py-1.5 rounded-lg border border-gray-300 dark:border-zinc-600 text-xs sm:text-sm bg-white dark:bg-zinc-700 text-gray-800 dark:text-gray-200 cursor-pointer outline-none" disabled>
+                    <option value="">Loading models...</option>
+                </select>
+                <!-- Dark Mode Button -->
+                <button id="dark-mode-btn" class="p-2 border border-gray-300 dark:border-zinc-600 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-zinc-700 transition" title="Toggle Theme">🌙</button>
+            </div>
         </div>
         
-        <div id="chat-history"></div>
-        
-        <div id="input-area">
-            <input type="text" id="user-input" placeholder="What's on your mind today?" disabled>
-            <button id="send-btn" disabled>Send</button>
+        <!-- Chat History -->
+        <div id="chat-history" class="flex-1 overflow-y-auto p-4 bg-gray-50 dark:bg-zinc-900 flex flex-col gap-4">
+            <!-- Messages will appear here -->
         </div>
-        <div id="status">Fetching available models from registry...</div>
+        
+        <!-- Input Area -->
+        <div id="input-area" class="flex gap-2 p-3 sm:p-4 bg-white dark:bg-zinc-800 border-t border-gray-200 dark:border-zinc-700 shrink-0">
+            <input type="text" id="user-input" placeholder="Type a message..." class="flex-1 px-3 sm:px-4 py-2 border border-gray-300 dark:border-zinc-600 rounded-lg text-sm bg-white dark:bg-zinc-700 text-gray-800 dark:text-gray-100 outline-none focus:border-blue-500 transition" disabled>
+            
+            <button id="send-btn" class="px-4 sm:px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-sm transition disabled:bg-gray-500 disabled:cursor-not-allowed" disabled>Send</button>
+        </div>
+
+        <!-- Status Bar -->
+        <div id="status" class="text-xs text-gray-500 dark:text-gray-400 px-4 py-2 bg-gray-100 dark:bg-zinc-900 border-t border-gray-200 dark:border-zinc-700 shrink-0">
+            Fetching available models from registry...
+        </div>
     </div>
     
     <script type="module" src="script.js"></script>
