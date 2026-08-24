@@ -10,7 +10,7 @@ let engine = null;
 let isGenerating = false;
 
 let conversationMessages = [
-    { role: "system", content: "Be brutally honest and objective." }
+    { role: "system", content: "CRITICAL INSTRUCTION: The user will provide prompts, questions, or tasks. Your job is to fulfill the user's request directly. Do NOT treat the user's request as a request to describe yourself or your behavior. Maintain a brutally honest, objective tone, and always use clean paragraphs, line breaks, and proper spacing." }
 ];
 
 async function initModelSelector() {
@@ -109,7 +109,7 @@ async function sendMessage() {
     aiMsgDiv.appendChild(aiLabel);
 
     const textSpan = document.createElement("span");
-    textSpan.className = "ai-text";
+    textSpan.className = "ai-text whitespace-pre-wrap";
     aiMsgDiv.appendChild(textSpan);
 
     chatHistoryDiv.appendChild(aiMsgDiv);
