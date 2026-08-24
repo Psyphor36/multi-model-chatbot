@@ -9,8 +9,9 @@ const modelSelect = document.getElementById("model-select");
 let engine = null;
 let isGenerating = false;
 
+let systemPrompt = "be brutally honest and objective."
 let conversationMessages = [
-    { role: "system", content: "CRITICAL INSTRUCTION: The user will provide prompts, questions, or tasks. Your job is to fulfill the user's request directly. Do NOT treat the user's request as a request to describe yourself or your behavior. Maintain a brutally honest, objective tone, and always use clean paragraphs, line breaks, and proper spacing." }
+    { role: "system", content: systemPrompt }
 ];
 
 async function initModelSelector() {
@@ -78,7 +79,7 @@ modelSelect.onchange = async () => {
     chatHistoryDiv.scrollTop = chatHistoryDiv.scrollHeight;
     
     conversationMessages = [
-        { role: "system", content: "You are a helpful, accurate, and concise AI assistant." }
+        { role: "system", content: systemPrompt }
     ];
     
     await loadModel(selectedModel);
@@ -95,7 +96,7 @@ async function sendMessage() {
 
     const userMsgDiv = document.createElement("div");
     userMsgDiv.className = "p-3 rounded-lg max-w-[85%] sm:max-w-[75%] text-sm bg-blue-600 text-white self-end rounded-br-sm break-words shadow";
-    userMsgDiv.textContent = "You: " + text;
+    userMsgDiv.textContent = "" + text;
     chatHistoryDiv.appendChild(userMsgDiv);
     chatHistoryDiv.scrollTop = chatHistoryDiv.scrollHeight;
 
@@ -105,7 +106,7 @@ async function sendMessage() {
     aiMsgDiv.className = "p-3 rounded-lg max-w-[85%] sm:max-w-[75%] text-sm bg-gray-200 dark:bg-zinc-700 text-gray-800 dark:text-gray-100 self-start rounded-bl-sm break-words shadow";
     
     const aiLabel = document.createElement("b");
-    aiLabel.textContent = "AI: ";
+    aiLabel.textContent = "";
     aiMsgDiv.appendChild(aiLabel);
 
     const textSpan = document.createElement("span");
@@ -119,7 +120,7 @@ async function sendMessage() {
         const asyncStream = await engine.chat.completions.create({
             messages: conversationMessages,
             stream: true,
-            temperature: 0.5,
+            temperature: 0.3,
             repetition_penalty: 1.1
         });
 
