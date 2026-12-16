@@ -120,7 +120,7 @@ async function sendMessage() {
         const asyncStream = await engine.chat.completions.create({
             messages: conversationMessages,
             stream: true,
-            temperature: 0.9,
+            temperature: 0.3,
             repetition_penalty: 1.1
         });
 
